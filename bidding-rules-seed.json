@@ -1,0 +1,1179 @@
+{
+  "version": "2.0",
+  "profile": "VF01 USA ZR4",
+  "description": "Complete bidding rule set for Scales Insight - Amazon PPC automation",
+  "defaults": {
+    "target_acos_type": "Rule",
+    "max_decrease_pct": 5,
+    "max_increase_pct": 3,
+    "days_to_analyze": 2,
+    "days_to_ignore": 30,
+    "days_to_observe": 30
+  },
+  "rules": [
+
+    {
+      "id": "A",
+      "name": "A - [VF USA] >= 26 Clicks e 0 Orders e >= $80 Spend | Paused Campaign",
+      "priority": 90,
+      "conditions": [
+        { "metric": "clicks", "operator": ">=", "value": 26 },
+        { "metric": "orders", "operator": "=", "value": 0 },
+        { "metric": "spend", "operator": ">=", "value": 80 }
+      ],
+      "new_state": "paused",
+      "days_to_ignore": 90
+    },
+    {
+      "id": "B",
+      "name": "B - [VF USA] <=5 Clicks e 0 Orders | INC BID $0.05",
+      "priority": 85,
+      "conditions": [
+        { "metric": "clicks", "operator": "<=", "value": 5 },
+        { "metric": "orders", "operator": "=", "value": 0 }
+      ],
+      "fixed_amount": 0.05,
+      "days_to_ignore": 90
+    },
+    {
+      "id": "C",
+      "name": "C - [VF USA] >= 6 Clicks < 15 Clicks e 0 Orders | INC BID $0.03",
+      "priority": 80,
+      "conditions": [
+        { "metric": "clicks", "operator": ">=", "value": 6 },
+        { "metric": "clicks", "operator": "<=", "value": 15 },
+        { "metric": "orders", "operator": "=", "value": 0 }
+      ],
+      "fixed_amount": 0.03,
+      "days_to_ignore": 90
+    },
+    {
+      "id": "D",
+      "name": "D - [VF USA] >= 16 Clicks <= 25 Clicks e 0 Orders | INC BID $0.02",
+      "priority": 75,
+      "conditions": [
+        { "metric": "clicks", "operator": ">=", "value": 16 },
+        { "metric": "clicks", "operator": "<=", "value": 25 },
+        { "metric": "orders", "operator": "=", "value": 0 }
+      ],
+      "fixed_amount": 0.02,
+      "days_to_ignore": 90
+    },
+
+    {
+      "id": "X01",
+      "name": "X01 - [VF01 USA| ZR4] >= 200 Orders & >=65% CVR | T.Acos 83%",
+      "priority": 106,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 83,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X02",
+      "name": "X02 - [VF01 USA| ZR4] >= 200 Orders & >=60% CVR | T.Acos 81%",
+      "priority": 105,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 81,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X03",
+      "name": "X03 - [VF01 USA| ZR4] >= 200 Orders & >=55% CVR | T.Acos 78%",
+      "priority": 104,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 78,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X04",
+      "name": "X04 - [VF01 USA| ZR4] >= 200 Orders & >=50% CVR | T.Acos 75%",
+      "priority": 103,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 75,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X05",
+      "name": "X05 - [VF01 USA| ZR4] >= 200 Orders & >=45% CVR | T.Acos 72%",
+      "priority": 102,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 72,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X06",
+      "name": "X06 - [VF01 USA| ZR4] >= 200 Orders & >=40% CVR | T.Acos 69%",
+      "priority": 101,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 69,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X07",
+      "name": "X07 - [VF01 USA| ZR4] >= 200 Orders & >=35% CVR | T.Acos 67%",
+      "priority": 100,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 67,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X08",
+      "name": "X08 - [VF01 USA| ZR4] >= 200 Orders & >=30% CVR | T.Acos 64%",
+      "priority": 99,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 64,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X09",
+      "name": "X09 - [VF01 USA| ZR4] >= 200 Orders & >=25% CVR | T.Acos 61%",
+      "priority": 98,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 61,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X10",
+      "name": "X10 - [VF01 USA| ZR4] >= 200 Orders & >=20% CVR | T.Acos 59%",
+      "priority": 97,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 59,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X11",
+      "name": "X11 - [VF01 USA| ZR4] >= 200 Orders & >=15% CVR | T.Acos 57%",
+      "priority": 96,
+      "new": true,
+      "note": "Protects high-volume keywords from over-reduction when CVR is below 20%",
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 57,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X12",
+      "name": "X12 - [VF01 USA| ZR4] >= 200 Orders & >=10% CVR | T.Acos 55%",
+      "priority": 95,
+      "new": true,
+      "note": "Protects high-volume keywords from over-reduction when CVR is very low",
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": ">=", "value": 10 }
+      ],
+      "target_acos": 55,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "X13",
+      "name": "X13 - [VF01 USA| ZR4] >= 200 Orders & <10% CVR | T.Acos 53%",
+      "priority": 94,
+      "new": true,
+      "note": "Floor protection for 200+ order keywords regardless of CVR",
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 200 },
+        { "metric": "cvr", "operator": "<", "value": 10 }
+      ],
+      "target_acos": 53,
+      "max_decrease_pct": 2,
+      "max_increase_pct": 3
+    },
+
+    {
+      "id": "ZZ01",
+      "name": "ZZ01 - [VF01 USA| ZR4] >= 150 Orders & >=65% CVR | T.Acos 81%",
+      "priority": 93,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 81,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ02",
+      "name": "ZZ02 - [VF01 USA| ZR4] >= 150 Orders & >=60% CVR | T.Acos 79%",
+      "priority": 92,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 79,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ03",
+      "name": "ZZ03 - [VF01 USA| ZR4] >= 150 Orders & >=55% CVR | T.Acos 77%",
+      "priority": 91,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 77,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ04",
+      "name": "ZZ04 - [VF01 USA| ZR4] >= 150 Orders & >=50% CVR | T.Acos 74%",
+      "priority": 90,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 74,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ05",
+      "name": "ZZ05 - [VF01 USA| ZR4] >= 150 Orders & >=45% CVR | T.Acos 71%",
+      "priority": 89,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 71,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ06",
+      "name": "ZZ06 - [VF01 USA| ZR4] >= 150 Orders & >=40% CVR | T.Acos 68%",
+      "priority": 88,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 68,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ07",
+      "name": "ZZ07 - [VF01 USA| ZR4] >= 150 Orders & >=35% CVR | T.Acos 65%",
+      "priority": 87,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 65,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ08",
+      "name": "ZZ08 - [VF01 USA| ZR4] >= 150 Orders & >=30% CVR | T.Acos 62%",
+      "priority": 86,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 62,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ09",
+      "name": "ZZ09 - [VF01 USA| ZR4] >= 150 Orders & >=25% CVR | T.Acos 59%",
+      "priority": 85,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 59,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ10",
+      "name": "ZZ10 - [VF01 USA| ZR4] >= 150 Orders & >=20% CVR | T.Acos 56%",
+      "priority": 84,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 56,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ11",
+      "name": "ZZ11 - [VF01 USA| ZR4] >= 150 Orders & >=15% CVR | T.Acos 54%",
+      "priority": 83,
+      "new": true,
+      "note": "Protects 150+ order keywords from falling to low-volume rules",
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 54,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "ZZ12",
+      "name": "ZZ12 - [VF01 USA| ZR4] >= 150 Orders & <15% CVR | T.Acos 52%",
+      "priority": 82,
+      "new": true,
+      "note": "Floor for 150+ order keywords with very low CVR",
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 150 },
+        { "metric": "cvr", "operator": "<", "value": 15 }
+      ],
+      "target_acos": 52,
+      "max_decrease_pct": 2,
+      "max_increase_pct": 3
+    },
+
+    {
+      "id": "E01",
+      "name": "E01 - [VF01 USA| ZR4] >= 100 Orders & >=65% CVR | T.Acos 80%",
+      "priority": 85,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 80,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E02",
+      "name": "E02 - [VF01 USA| ZR4] >= 100 Orders & >=60% CVR | T.Acos 78%",
+      "priority": 84,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 78,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E03",
+      "name": "E03 - [VF01 USA| ZR4] >= 100 Orders & >=55% CVR | T.Acos 75%",
+      "priority": 83,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 75,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E04",
+      "name": "E04 - [VF01 USA| ZR4] >= 100 Orders & >=50% CVR | T.Acos 72%",
+      "priority": 82,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 72,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E05",
+      "name": "E05 - [VF01 USA| ZR4] >= 100 Orders & >=45% CVR | T.Acos 69%",
+      "priority": 81,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 69,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E06",
+      "name": "E06 - [VF01 USA| ZR4] >= 100 Orders & >=40% CVR | T.Acos 66%",
+      "priority": 80,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 66,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E07",
+      "name": "E07 - [VF01 USA| ZR4] >= 100 Orders & >=35% CVR | T.Acos 63%",
+      "priority": 79,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 63,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E08",
+      "name": "E08 - [VF01 USA| ZR4] >= 100 Orders & >=30% CVR | T.Acos 59%",
+      "priority": 78,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 59,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E09",
+      "name": "E09 - [VF01 USA| ZR4] >= 100 Orders & >=25% CVR | T.Acos 56%",
+      "priority": 77,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 56,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E10",
+      "name": "E10 - [VF01 USA| ZR4] >= 100 Orders & >=20% CVR | T.Acos 53%",
+      "priority": 76,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 53,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E11",
+      "name": "E11 - [VF01 USA| ZR4] >= 100 Orders & >=15% CVR | T.Acos 51%",
+      "priority": 75,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 51,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E12",
+      "name": "E12 - [VF01 USA| ZR4] >= 100 Orders & >=10% CVR | T.Acos 49%",
+      "priority": 74,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": ">=", "value": 10 }
+      ],
+      "target_acos": 49,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "E13",
+      "name": "E13 - [VF01 USA| ZR4] >= 100 Orders & <10% CVR | T.Acos 47%",
+      "priority": 73,
+      "new": true,
+      "note": "Floor protection for 100+ order keywords regardless of CVR",
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 100 },
+        { "metric": "cvr", "operator": "<", "value": 10 }
+      ],
+      "target_acos": 47,
+      "max_decrease_pct": 2,
+      "max_increase_pct": 3
+    },
+
+    {
+      "id": "F01",
+      "name": "F01 - [VF01 USA| ZR4] >= 75 Orders & >=65% CVR | T.Acos 79%",
+      "priority": 73,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 79,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F02",
+      "name": "F02 - [VF01 USA| ZR4] >= 75 Orders & >=60% CVR | T.Acos 76%",
+      "priority": 72,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 76,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F03",
+      "name": "F03 - [VF01 USA| ZR4] >= 75 Orders & >=55% CVR | T.Acos 73%",
+      "priority": 71,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 73,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F04",
+      "name": "F04 - [VF01 USA| ZR4] >= 75 Orders & >=50% CVR | T.Acos 70%",
+      "priority": 70,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 70,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F05",
+      "name": "F05 - [VF01 USA| ZR4] >= 75 Orders & >=45% CVR | T.Acos 67%",
+      "priority": 69,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 67,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F06",
+      "name": "F06 - [VF01 USA| ZR4] >= 75 Orders & >=40% CVR | T.Acos 64%",
+      "priority": 68,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 64,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F07",
+      "name": "F07 - [VF01 USA| ZR4] >= 75 Orders & >=35% CVR | T.Acos 61%",
+      "priority": 67,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 61,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F08",
+      "name": "F08 - [VF01 USA| ZR4] >= 75 Orders & >=30% CVR | T.Acos 57%",
+      "priority": 66,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 57,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F09",
+      "name": "F09 - [VF01 USA| ZR4] >= 75 Orders & >=25% CVR | T.Acos 54%",
+      "priority": 65,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 54,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F10",
+      "name": "F10 - [VF01 USA| ZR4] >= 75 Orders & >=20% CVR | T.Acos 51%",
+      "priority": 64,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 51,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F11",
+      "name": "F11 - [VF01 USA| ZR4] >= 75 Orders & >=15% CVR | T.Acos 49%",
+      "priority": 63,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 49,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "F12",
+      "name": "F12 - [VF01 USA| ZR4] >= 75 Orders & <15% CVR | T.Acos 47%",
+      "priority": 62,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 75 },
+        { "metric": "cvr", "operator": "<", "value": 15 }
+      ],
+      "target_acos": 47,
+      "max_decrease_pct": 2,
+      "max_increase_pct": 3
+    },
+
+    {
+      "id": "G01",
+      "name": "G01 - [VF01 USA| ZR4] >= 50 Orders & >=65% CVR | T.Acos 77%",
+      "priority": 61,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 77,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G02",
+      "name": "G02 - [VF01 USA| ZR4] >= 50 Orders & >=60% CVR | T.Acos 74%",
+      "priority": 60,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 74,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G03",
+      "name": "G03 - [VF01 USA| ZR4] >= 50 Orders & >=55% CVR | T.Acos 71%",
+      "priority": 59,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 71,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G04",
+      "name": "G04 - [VF01 USA| ZR4] >= 50 Orders & >=50% CVR | T.Acos 68%",
+      "priority": 58,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 68,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G05",
+      "name": "G05 - [VF01 USA| ZR4] >= 50 Orders & >=45% CVR | T.Acos 65%",
+      "priority": 57,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 65,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G06",
+      "name": "G06 - [VF01 USA| ZR4] >= 50 Orders & >=40% CVR | T.Acos 62%",
+      "priority": 56,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 62,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G07",
+      "name": "G07 - [VF01 USA| ZR4] >= 50 Orders & >=35% CVR | T.Acos 59%",
+      "priority": 55,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 59,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G08",
+      "name": "G08 - [VF01 USA| ZR4] >= 50 Orders & >=30% CVR | T.Acos 55%",
+      "priority": 54,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 55,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G09",
+      "name": "G09 - [VF01 USA| ZR4] >= 50 Orders & >=25% CVR | T.Acos 52%",
+      "priority": 53,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 52,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G10",
+      "name": "G10 - [VF01 USA| ZR4] >= 50 Orders & >=20% CVR | T.Acos 49%",
+      "priority": 52,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 49,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G11",
+      "name": "G11 - [VF01 USA| ZR4] >= 50 Orders & >=15% CVR | T.Acos 47%",
+      "priority": 51,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 47,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "G12",
+      "name": "G12 - [VF01 USA| ZR4] >= 50 Orders & <15% CVR | T.Acos 45%",
+      "priority": 50,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 50 },
+        { "metric": "cvr", "operator": "<", "value": 15 }
+      ],
+      "target_acos": 45,
+      "max_decrease_pct": 2,
+      "max_increase_pct": 3
+    },
+
+    {
+      "id": "H01",
+      "name": "H01 - [VF01 USA| ZR4] >= 25 Orders & >=65% CVR | T.Acos 75%",
+      "priority": 49,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 75,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H02",
+      "name": "H02 - [VF01 USA| ZR4] >= 25 Orders & >=60% CVR | T.Acos 72%",
+      "priority": 48,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 72,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H03",
+      "name": "H03 - [VF01 USA| ZR4] >= 25 Orders & >=55% CVR | T.Acos 69%",
+      "priority": 47,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 69,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H04",
+      "name": "H04 - [VF01 USA| ZR4] >= 25 Orders & >=50% CVR | T.Acos 66%",
+      "priority": 46,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 66,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H05",
+      "name": "H05 - [VF01 USA| ZR4] >= 25 Orders & >=45% CVR | T.Acos 63%",
+      "priority": 45,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 63,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H06",
+      "name": "H06 - [VF01 USA| ZR4] >= 25 Orders & >=40% CVR | T.Acos 60%",
+      "priority": 44,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 60,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H07",
+      "name": "H07 - [VF01 USA| ZR4] >= 25 Orders & >=35% CVR | T.Acos 57%",
+      "priority": 43,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 57,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H08",
+      "name": "H08 - [VF01 USA| ZR4] >= 25 Orders & >=30% CVR | T.Acos 53%",
+      "priority": 42,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 53,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H09",
+      "name": "H09 - [VF01 USA| ZR4] >= 25 Orders & >=25% CVR | T.Acos 50%",
+      "priority": 41,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 50,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H10",
+      "name": "H10 - [VF01 USA| ZR4] >= 25 Orders & >=20% CVR | T.Acos 47%",
+      "priority": 40,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 47,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H11",
+      "name": "H11 - [VF01 USA| ZR4] >= 25 Orders & >=15% CVR | T.Acos 45%",
+      "priority": 39,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 45,
+      "max_decrease_pct": 3,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "H12",
+      "name": "H12 - [VF01 USA| ZR4] >= 25 Orders & <15% CVR | T.Acos 43%",
+      "priority": 38,
+      "new": true,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 25 },
+        { "metric": "cvr", "operator": "<", "value": 15 }
+      ],
+      "target_acos": 43,
+      "max_decrease_pct": 2,
+      "max_increase_pct": 3
+    },
+
+    {
+      "id": "I",
+      "name": "I - [VF01 USA| ZR4] >= 10 Orders & >= 65% CVR | T. Acos 80%",
+      "priority": 38,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 10 },
+        { "metric": "cvr", "operator": ">=", "value": 65 }
+      ],
+      "target_acos": 80,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "J",
+      "name": "J - [VF01 USA| ZR4] >= 9 Orders & >= 60% CVR | T. Acos 75%",
+      "priority": 36,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 9 },
+        { "metric": "cvr", "operator": ">=", "value": 60 }
+      ],
+      "target_acos": 75,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "K",
+      "name": "K - [VF01 USA| ZR4] >= 8 Orders & >= 55% CVR | T. Acos 72%",
+      "priority": 34,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 8 },
+        { "metric": "cvr", "operator": ">=", "value": 55 }
+      ],
+      "target_acos": 72,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "L",
+      "name": "L - [VF01 USA| ZR4] >= 7 Orders & >= 50% CVR | T. Acos 69%",
+      "priority": 32,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 7 },
+        { "metric": "cvr", "operator": ">=", "value": 50 }
+      ],
+      "target_acos": 69,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "M",
+      "name": "M - [VF01 USA| ZR4] >= 6 Orders & >= 45% CVR | T. Acos 66%",
+      "priority": 30,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 6 },
+        { "metric": "cvr", "operator": ">=", "value": 45 }
+      ],
+      "target_acos": 66,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "N",
+      "name": "N - [VF01 USA| ZR4] >= 5 Orders & >= 40% CVR | T. Acos 63%",
+      "priority": 28,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 5 },
+        { "metric": "cvr", "operator": ">=", "value": 40 }
+      ],
+      "target_acos": 63,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "O",
+      "name": "O - [VF01 USA| ZR4] >= 5 Orders & >= 35% CVR | T. Acos 60%",
+      "priority": 26,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 5 },
+        { "metric": "cvr", "operator": ">=", "value": 35 }
+      ],
+      "target_acos": 60,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "P",
+      "name": "P - [VF01 USA| ZR4] >= 5 Orders & >= 30% CVR | T. Acos 57%",
+      "priority": 24,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 5 },
+        { "metric": "cvr", "operator": ">=", "value": 30 }
+      ],
+      "target_acos": 57,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "Q",
+      "name": "Q - [VF01 USA| ZR4] >= 5 Orders & >= 25% CVR | T. Acos 53%",
+      "priority": 22,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 5 },
+        { "metric": "cvr", "operator": ">=", "value": 25 }
+      ],
+      "target_acos": 53,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "R",
+      "name": "R - [VF01 USA| ZR4] >= 5 Orders & >= 20% CVR | T. Acos 50%",
+      "priority": 20,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 5 },
+        { "metric": "cvr", "operator": ">=", "value": 20 }
+      ],
+      "target_acos": 50,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "S",
+      "name": "S - [VF01 USA| ZR4] >= 3 Orders & >= 15% CVR | T. Acos 44%",
+      "priority": 18,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 3 },
+        { "metric": "cvr", "operator": ">=", "value": 15 }
+      ],
+      "target_acos": 44,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "T",
+      "name": "T - [VF01 USA| ZR4] >= 2 Orders & >= 12% CVR | T. Acos 39%",
+      "priority": 15,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 2 },
+        { "metric": "cvr", "operator": ">=", "value": 12 }
+      ],
+      "target_acos": 39,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "U",
+      "name": "U - [VF01 USA| ZR4] >= 2 Orders e <= 11.99% CVR | T. Acos 35%",
+      "priority": 12,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 2 },
+        { "metric": "cvr", "operator": "<=", "value": 11.99 }
+      ],
+      "target_acos": 35,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3
+    },
+    {
+      "id": "V",
+      "name": "V - >= 1 Orders e <= 15 Clicks | T. Acos 55%",
+      "priority": 10,
+      "conditions": [
+        { "metric": "orders", "operator": ">=", "value": 1 },
+        { "metric": "clicks", "operator": "<=", "value": 15 }
+      ],
+      "target_acos": 55,
+      "max_decrease_pct": 5,
+      "max_increase_pct": 3,
+      "days_to_observe": 60
+    }
+
+  ],
+  "new_rules_summary": {
+    "total_new": 29,
+    "series_added": ["X (200+ orders, 13 rules)", "ZZ (150+ orders, 12 rules)"],
+    "extensions": [
+      "E11-E13: 100+ orders with CVR < 20%",
+      "F11-F12: 75+ orders with CVR < 20%",
+      "G11-G12: 50+ orders with CVR < 15%",
+      "H11-H12: 25+ orders with CVR < 20%"
+    ],
+    "key_fix": "Keywords with 200+ orders and CVR < 20% now target 57% ACOS (X11) instead of falling to 44% ACOS (Rule S)"
+  }
+}
